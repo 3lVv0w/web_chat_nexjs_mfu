@@ -1,26 +1,47 @@
 'use client';
 
+import { useState } from 'react';
 import { Box, TextField, Button, Paper, Typography } from '@mui/material';
 import { Send, Delete } from '@mui/icons-material';
 
-export default function InputSection() {
+interface InputSectionProps {
+  onSendMessage: (message: string) => void;
+}
+
+export default function InputSection({ onSendMessage }: InputSectionProps) {
+  const [inputValue, setInputValue] = useState('');
+
+  const handleClear = () => {
+    setInputValue('');
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inputValue.trim()) {
+      onSendMessage(inputValue);
+      setInputValue('');
+    }
+  };
+
   return (
     <Paper elevation={0} sx={{ p: 4, borderRadius: 4, border: '1px solid', borderColor: 'divider', background: 'white' }}>
-        <Typography variant="h6" gutterBottom sx={{ color: 'text.primary', fontWeight: 600 }}>
-            Material Design Input
-        </Typography>
-      <Box component="form" noValidate autoComplete="off" sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <TextField 
-          label="Your Input" 
-          variant="outlined" 
-          fullWidth 
+      <Typography variant="h6" gutterBottom sx={{ color: 'text.primary', fontWeight: 600 }}>
+        Material Design Input
+      </Typography>
+      <Box component="form" noValidate autoComplete="off" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+        <TextField
+          label="Your Input"
+          variant="outlined"
+          fullWidth
           placeholder="Type something..."
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
         />
         <Box sx={{ display: 'flex', gap: 2 }}>
-          <Button variant="contained" size="large" endIcon={<Send />} disableElevation>
+          <Button variant="contained" size="large" endIcon={<Send />} disableElevation type="submit">
             Submit
           </Button>
-           <Button variant="outlined" size="large" startIcon={<Delete />} color="error">
+          <Button variant="outlined" size="large" startIcon={<Delete />} color="error" onClick={handleClear}>
             Clear
           </Button>
         </Box>
