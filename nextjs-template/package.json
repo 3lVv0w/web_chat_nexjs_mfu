@@ -19,7 +19,6 @@
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "websocket-stream": "^5.5.2",
     "ws": "^8.19.0"
   },
   "devDependencies": {
