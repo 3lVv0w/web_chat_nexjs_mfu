@@ -46,6 +46,23 @@ export default function InputSection({ onSendMessage }: InputSectionProps) {
           </Button>
         </Box>
       </Box>
+
+      {messages.length > 0 && (
+          <Box sx={{ mt: 4 }}>
+            <Typography variant="subtitle2" gutterBottom sx={{ color: 'text.secondary' }}>
+                Received Messages ({MQTT_TOPIC}):
+            </Typography>
+            <Paper variant="outlined" sx={{ maxHeight: 200, overflow: 'auto', bgcolor: 'grey.50' }}>
+                <List dense>
+                    {messages.map((msg, index) => (
+                        <ListItem key={index} divider={index !== messages.length - 1}>
+                            <ListItemText primary={msg} />
+                        </ListItem>
+                    ))}
+                </List>
+            </Paper>
+          </Box>
+      )}
     </Paper>
   );
 }
